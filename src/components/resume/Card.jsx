@@ -10,7 +10,17 @@ const Card = (props) => {
     
     return (
         <div className={`resume__item ${showInfo ? 'expanded' : ''}`}>
-            <div className="resume__header" onClick={toggleContent}>
+            <div className="resume__header"
+                role="button"
+                tabIndex={0}
+                aria-expanded={showInfo}
+                onClick={toggleContent}
+                onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        toggleContent();
+                    }
+                }}>
                 <h3 className="resume__subtitle">{props.title}</h3>
                 <span className="resume__icon">{showInfo ? '-' : '+'}</span>
             </div>

@@ -8,7 +8,7 @@ const List = ({ list, filterItems }) => {
             {list.map((category, index) => (
                 <button 
                     className={`${active === index ? 'active-work' : ''} portfolio__list-item text-cs`} 
-                    key={index} 
+                    key={category} aria-pressed={active === index}
                     onClick={() => {
                         setActive(index);
                         filterItems(category);

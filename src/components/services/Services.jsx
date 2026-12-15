@@ -1,7 +1,7 @@
 import React from 'react'
 import {services} from '../../Data.jsx'
 import { TiInputChecked } from "react-icons/ti";
-import shapeThree from "../../assets/shape-3.png";
+import shapeThree from "../../assets/portfolio/shape-3.webp";
 
 import { Swiper, SwiperSlide } from 'swiper/react';
 
@@ -59,7 +59,7 @@ const Services = () => {
                             <TiInputChecked className='link__icon' size={24}></TiInputChecked>
                         </a>
 
-                        <img src={shapeThree} alt="" className="shape c__shape" />
+                        <img src={shapeThree} alt="" loading="lazy" decoding="async" className="shape c__shape" />
                     </SwiperSlide>
                 )
             })}

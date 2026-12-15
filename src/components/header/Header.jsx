@@ -9,13 +9,24 @@ import './header.css'
 import { Link } from 'react-scroll';
 import { animateScroll } from 'react-scroll';
 
+function activateWithKeyboard(event) {
+    if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        event.currentTarget.click();
+    }
+}
+
 const Header = () => {
     const [showMenu, setShowMenu] = useState(false);
     const [activeLink, setActiveLink] = useState('');
     const [scrolled, setScrolled] = useState(false);
     const [theme, setTheme] = useState(() => {
         // Get saved theme from localStorage or default to 'light-theme'
-        return localStorage.getItem('theme') || 'light-theme';
+        try {
+            return localStorage.getItem('theme') === 'dark-theme' ? 'dark-theme' : 'light-theme';
+        } catch {
+            return 'light-theme';
+        }
     });
     
     const scrollTop = () => {
@@ -52,7 +63,11 @@ const Header = () => {
     const toggleTheme = () => {
         const newTheme = theme === 'light-theme' ? 'dark-theme' : 'light-theme';
         setTheme(newTheme);
-        localStorage.setItem('theme', newTheme); // Save to localStorage
+        try {
+            localStorage.setItem('theme', newTheme);
+        } catch {
+            // Keep the theme active if storage is unavailable.
+        }
     }
 
     useEffect(() => {
@@ -64,7 +79,7 @@ const Header = () => {
             <nav className="nav">
                 <Link to='/' onClick={scrollTop} className="nav__logo text-cs">Senira Vinwath</Link>
                 
-                <div className={`${showMenu ? 'nav__menu show__menu' : 'nav__menu'}`}>
+                <div className={`${showMenu ? 'nav__menu show__menu' : 'nav__menu'}`} inert={!showMenu}>
                     <div className="nav__data">
                         <ul className="nav__list">
                             {links.map(({name, path}, index) => {
@@ -73,12 +88,13 @@ const Header = () => {
                                         <Link
                                             className={`nav__link text-cs ${activeLink === path ? 'active' : ''}`}
                                             to={path}
+                                            href={'#' + path}
                                             spy={true}
                                             hashSpy={true}
                                             smooth={true}
                                             offset={150}
                                             duration={500}
-                                            onClick={() => setShowMenu(!showMenu)}
+                                            onClick={() => setShowMenu(false)}
                                             onSetActive={handleSetActive}
                                             activeClass="active"
                                         >
@@ -104,11 +120,11 @@ const Header = () => {
                 </div>
                 
                 <div className="nav__btns">
-                    <div className="theme__toggler" onClick={toggleTheme}>
+                    <div className="theme__toggler" role="button" tabIndex={0} aria-label="Switch color theme" aria-pressed={theme === 'dark-theme'} onKeyDown={activateWithKeyboard} onClick={toggleTheme}>
                         {theme === 'light-theme' ? <BsMoon /> : <BsSun />}
                     </div>
                     
-                    <div className={`${showMenu? 'nav__toggle animate-toggle' : 'nav__toggle'}`} onClick={() => setShowMenu(!showMenu)}>
+                    <div className={`${showMenu? 'nav__toggle animate-toggle' : 'nav__toggle'}`} role="button" tabIndex={0} aria-label="Menu" aria-expanded={showMenu} onKeyDown={activateWithKeyboard} onClick={() => setShowMenu(!showMenu)}>
                         <span></span>
                         <span></span>
                     </div>

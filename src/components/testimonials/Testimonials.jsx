@@ -1,6 +1,6 @@
 import React from 'react'
 import { testimonials } from '../../Data';
-import shapeFive from '../../assets/shape-5.png'
+import shapeFive from '../../assets/portfolio/shape-5.webp'
 import { Swiper, SwiperSlide } from 'swiper/react';
 import testimonialIcon from '../../assets/testimonials-icon-corrected.svg'
 
@@ -53,7 +53,7 @@ const Testimonials = () => {
                                     <img src={testimonialIcon} alt="" />
                                 </div>
                                 
-                                <img src={img} alt="" className="testimonial__img" />
+                                <img src={img} alt="" loading="lazy" decoding="async" className="testimonial__img" />
                             </div>
                             
                             <p className="testimonial__description">{description}</p>
@@ -61,7 +61,7 @@ const Testimonials = () => {
                             <h3 className="testimonial__name">{name}</h3>
                             <p className="testimonial__author">{author}</p>
                             
-                            <img src={shapeFive} alt="" className="shape c__shape" />
+                            <img src={shapeFive} alt="" loading="lazy" decoding="async" className="shape c__shape" />
                         </SwiperSlide>
                     )
                 })}

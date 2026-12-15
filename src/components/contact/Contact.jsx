@@ -75,16 +75,16 @@ const Contact = () => {
                             <LuMap/>
                         </span>
                         
-                        <h3 className="contact__card-title">Address</h3>
-                        <p className="contact__card-data">"Salsiri", Rupeewala, Boossa</p>
+                        <h3 className="contact__card-title">Location</h3>
+                        <p className="contact__card-data">Galle, Sri Lanka</p>
                     </div>
                     <div className="contact__card">
                         <span className="contact__card-icon">
                             <FaRegUser/>
                         </span>
                         
-                        <h3 className="contact__card-title">Freelance</h3>
-                        <p className="contact__card-data">Available Right Now</p>
+                        <h3 className="contact__card-title">Availability</h3>
+                        <p className="contact__card-data">Research and engineering opportunities</p>
                     </div>
                     <div className="contact__card">
                         <span className="contact__card-icon">
@@ -107,24 +107,24 @@ const Contact = () => {
                 <form className="contact__form" onSubmit={handleSubmit}>
                     <div className="contact__form-group">
                         <div className="contact__form-div">
-                            <label className="contact__form-tag text-cs">YOUR FULL NAME <b>*</b></label>
-                            <input type="text" name='name' onChange={handleChange} value={form.name} className="contact__form-input" required />
+                            <label className="contact__form-tag text-cs" htmlFor="contact-name">YOUR FULL NAME <b>*</b></label>
+                            <input type="text" name='name' id='contact-name' onChange={handleChange} value={form.name} className="contact__form-input" required />
                         </div>
                         
                         <div className="contact__form-div">
-                            <label className="contact__form-tag text-cs">YOUR EMAIL ADDRESS <b>*</b></label>
-                            <input type="email" name='email' onChange={handleChange} value={form.email} className="contact__form-input" required />
+                            <label className="contact__form-tag text-cs" htmlFor="contact-email">YOUR EMAIL ADDRESS <b>*</b></label>
+                            <input type="email" name='email' id='contact-email' onChange={handleChange} value={form.email} className="contact__form-input" required />
                         </div>
                         
                         <div className="contact__form-div">
-                            <label className="contact__form-tag text-cs">YOUR SUBJECT <b>*</b></label>
-                            <input type="text" name='subject' onChange={handleChange} value={form.subject} className="contact__form-input" required />
+                            <label className="contact__form-tag text-cs" htmlFor="contact-subject">YOUR SUBJECT <b>*</b></label>
+                            <input type="text" name='subject' id='contact-subject' onChange={handleChange} value={form.subject} className="contact__form-input" required />
                         </div>
                         
                         <div className="contact__form-div contact__form-area">
-                            <label className="contact__form-tag text-cs">YOUR MESSAGE <b>*</b></label>
+                            <label className="contact__form-tag text-cs" htmlFor="contact-message">YOUR MESSAGE <b>*</b></label>
                             <textarea 
-                                name='message' 
+                                name='message' id='contact-message'
                                 onChange={handleChange} 
                                 value={form.message} 
                                 className='contact__form-input'

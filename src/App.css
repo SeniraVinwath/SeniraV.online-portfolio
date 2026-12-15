@@ -1,5 +1,35 @@
 /* Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+@font-face {
+    font-family: "Jost";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('./assets/portfolio/jost-400.woff') format('woff');
+}
+
+@font-face {
+    font-family: "Jost";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('./assets/portfolio/jost-700.woff') format('woff');
+}
+
+@font-face {
+    font-family: "Caveat";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('./assets/portfolio/caveat-400.woff') format('woff');
+}
+
+@font-face {
+    font-family: "Caveat";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('./assets/portfolio/caveat-700.woff') format('woff');
+}
 
 /* CSS Variables */
 :root {
@@ -475,4 +505,34 @@ section {
     .btn, .hero__link, .home__socials {
         display: none;
     }
+}
+/* Input and motion improvements for the existing portfolio components. */
+.theme__toggler:focus-visible,
+.nav__toggle:focus-visible,
+.resume__header:focus-visible,
+.portfolio__list-item:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 4px;
+}
+
+section[id] {
+  scroll-margin-top: 78px;
+}
+
+.portfolio__media-note {
+  margin-top: 9px;
+  color: var(--text-color);
+  font-size: var(--smaller-font-size);
+}
+
+.portfolio__media-note + .portfolio__category {
+  margin-top: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-image,
+  .job-title {
+    animation: none !important;
+    transition: none !important;
+  }
 }
