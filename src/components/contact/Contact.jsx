@@ -40,9 +40,22 @@ const Contact = () => {
     }
     
     const submitForm = (formData) => {
-        axios.post('https://api.sheetbest.com/sheets/9d45a680-91f0-4664-be46-fb26ac2ef665', formData)
+        axios.post('https://api.web3forms.com/submit', {
+            ...formData,
+            access_key: '05fe5771-f4c4-4a6a-a65b-59e3fef14d3a',
+            from_name: 'Senira Vinwath Portfolio',
+            subject: `Portfolio inquiry: ${formData.subject}`
+        }, {
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            timeout: 15000
+        })
             .then((response) => { 
-                console.log(response);
+                if (response.data?.success !== true) {
+                    throw new Error('Web3Forms did not confirm submission.');
+                }
                 setSubmitStatus({
                     success: true, 
                     error: false, 
@@ -52,7 +65,7 @@ const Contact = () => {
                 setform({name: '', email:'', subject:'', message: ''});
             })
             .catch((error) => {
-                console.error("Error submitting form:", error);
+                console.error("Contact form submission failed:", error.response?.status || error.message);
                 setSubmitStatus({
                     success: false, 
                     error: true, 
