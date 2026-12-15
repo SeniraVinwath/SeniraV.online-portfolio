@@ -12,6 +12,8 @@
   
 .floating-image {
   position: absolute;
+  left: 0;
+  top: 0;
   opacity: 0.2; /* Base opacity preserved */
   filter: invert(1); /* Default for dark theme */
   max-width: 90px;
@@ -19,7 +21,7 @@
   pointer-events: none;
   z-index: 1;
   transition: filter 0.8s ease, opacity 1.2s ease;
-  will-change: transform, left, top, opacity;
+  will-change: translate, rotate, transform;
   border-radius: 50%; /* Optional: gives a smoother appearance */
 }
 

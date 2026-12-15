@@ -5,6 +5,7 @@ const GA_TRACKING_ID = 'G-NRNQJJNNVF';
 
 const GoogleAnalytics = () => {
   useEffect(() => {
+    if (['localhost', '127.0.0.1'].includes(window.location.hostname)) return;
     // Load Google Analytics script
     const script = document.createElement('script');
     script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`;

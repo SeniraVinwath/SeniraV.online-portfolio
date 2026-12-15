@@ -1,6 +1,6 @@
 import React from 'react'
 import {FaArrowRight} from 'react-icons/fa'
-import ShapeFour from '../../assets/shape-4.png'
+import ShapeFour from '../../assets/portfolio/shape-4.webp'
 import { motion } from 'framer-motion'
 
 const MotionDiv = motion.div;
@@ -9,7 +9,10 @@ const Items = ({projectItems}) => {
   return (
     <>
     {projectItems.map((projectItem) => {
-        const {id, img, category, title, description} = projectItem;
+        const {
+            id, img, srcSet, imageHeight, imageAlt, imageLabel, category,
+            title, description, url, linkLabel,
+        } = projectItem;
         return (
             <MotionDiv
               layout
@@ -25,19 +28,30 @@ const Items = ({projectItems}) => {
               }}
               key={id}>
                 <div className="portfolio__img-wrapper">
-                    <img src={img} alt="" className="portfolio__img" />
+                    <img
+                        src={img}
+                        srcSet={srcSet}
+                        sizes="(max-width: 576px) calc(100vw - 90px), (max-width: 992px) calc(50vw - 70px), min(27vw, 450px)"
+                        width={440}
+                        height={imageHeight}
+                        alt={imageAlt ?? ''}
+                        loading="lazy"
+                        decoding="async"
+                        className="portfolio__img"
+                    />
                 </div>
                 
+                {imageLabel && <p className="portfolio__media-note">{imageLabel}</p>}
                 <span className="portfolio__category text-cs">{category}</span>
                 <h3 className="portfolio__title">{title}</h3>
                 <p className="portfolio__description">{description}</p>
                 
-                <a href="#contact" className="link">
-                    Request More Details
+                <a href={url ?? "#contact"} className="link">
+                    {linkLabel ?? "Request More Details"}
                     <FaArrowRight className='link__icon'></FaArrowRight>
                 </a>
                 
-                <img src={ShapeFour} alt="" className="shape c__shape" />
+                <img src={ShapeFour} alt="" loading="lazy" decoding="async" className="shape c__shape" />
             </MotionDiv>
         )
     })}

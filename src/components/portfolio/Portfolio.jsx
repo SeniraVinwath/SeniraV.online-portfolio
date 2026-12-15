@@ -5,11 +5,12 @@ import { projects } from '../../Data'
 import './portfolio.css'
 import { AnimatePresence } from 'framer-motion'
 
+const categories = [...new Set(projects.map(({ category }) => category))];
 const allNavList = [
     'all',
-     ...new Set (projects.map((project) => project.category))
+    ...categories.filter((category) => category !== 'Research'),
+    ...categories.filter((category) => category === 'Research'),
 ];
-console.log(allNavList)
 
 const Portfolio = () => {
     const [projectItems, setMenuItems] = useState(projects);

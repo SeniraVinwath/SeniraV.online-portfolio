@@ -15,11 +15,14 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico', 'robots.txt', 'apple-touch-icon.png'],
+      includeAssets: ['favicon.png', 'robots.txt', 'pwa-192x192.png', 'pwa-512x512.png'],
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,woff,webmanifest}', '**/seniya365-portrait-*.webp']
+      },
       manifest: {
         name: 'Senira Vinwath | Portfolio',
         short_name: 'Seniya365',
-        description: 'Official portfolio of Senira Vinwath - Software Engineer, UI Designer, and Full-Stack Developer.',
+        description: 'Senira Vinwath’s portfolio of research engineering, applied AI and software projects.',
         theme_color: '#ffffff',
         icons: [
           {
