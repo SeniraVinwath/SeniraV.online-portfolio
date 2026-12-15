@@ -94,11 +94,11 @@ export const Home = () => {
           
           <p className="home__data home__data-two">
             <span className="text-lg">
-              997
+              20+
             </span>
-            
+
             <span className="text-sm text-cs">
-              Rev9 Tests <span>Passed</span>
+              Projects <span>Showcased</span>
             </span>
           </p>
           

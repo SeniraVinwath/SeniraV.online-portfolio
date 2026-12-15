@@ -89,39 +89,39 @@ export const services = [
 export const skills = [
   {
     id: 1,
-    name: 'AI Agent Reliability',
-    description: 'I build resettable API simulations and test how agents handle faults and uncertain outcomes in Verified Twins.',
-    tools: ['MCP', 'Stateful simulation', 'Fault injection'],
+    name: 'AI Agent Evaluation & Reliability',
+    description: 'I develop resettable API simulations and evaluate tool-using agents against observed service effects, controlled failures and uncertain outcomes.',
+    tools: ['MCP', 'Stateful simulation', 'Fault injection', 'Evidence-aware verification'],
   },
   {
     id: 2,
     name: 'Machine Learning & Visualisation',
-    description: 'I prepare data, evaluate classification and regression models, and build interactive visualisations to explore results.',
-    tools: ['scikit-learn', 'TensorFlow / Keras', 'D3.js'],
+    description: 'I prepare data, compare forecasting models using chronological backtesting, and explore results through visualisation. I also study classification, regression and neural networks.',
+    tools: ['Python / pandas', 'scikit-learn', 'CatBoost / LightGBM', 'D3.js', 'TensorFlow / Keras (learning)'],
   },
   {
     id: 3,
     name: 'Backend & API Engineering',
-    description: 'I build REST APIs and service integrations for agent testing, travel planning and booking workflows.',
-    tools: ['Python / FastAPI', 'Node.js / Express', 'Java / Spring Boot'],
+    description: 'I build REST APIs and service integrations for AI evaluation, travel planning and booking workflows, with structured validation and error handling.',
+    tools: ['Python / FastAPI', 'Node.js / Express', 'Java / Spring Boot', 'REST APIs'],
   },
   {
     id: 4,
     name: 'Web & Mobile Development',
-    description: 'I led mobile development for Trip Ceylon and built responsive travel websites for Ceyltra and Priya Tours.',
-    tools: ['React', 'React Native / Expo', 'WordPress'],
+    description: 'I build responsive websites and application interfaces, from commercial websites to mobile travel apps and research dashboards.',
+    tools: ['React', 'JavaScript / TypeScript', 'HTML / CSS', 'React Native / Expo', 'WordPress / Elementor'],
   },
   {
     id: 5,
     name: 'Databases & Spatial Data',
-    description: 'I work with relational data and location-aware queries for itinerary planning and booking tools.',
-    tools: ['SQL', 'PostgreSQL / PostGIS', 'Supabase'],
+    description: 'I use relational databases and spatial queries to support itinerary planning, reservations, research data and application state.',
+    tools: ['SQL', 'PostgreSQL / PostGIS', 'Supabase', 'SQLite / MySQL'],
   },
   {
     id: 6,
-    name: 'Testing & Deployment',
-    description: 'I run regression and mutation checks, use Git for version control, and deploy software to live sites and staging environments.',
-    tools: ['pytest', 'Git & GitHub', 'Netlify / Vercel', 'Cloudflare Workers'],
+    name: 'Testing, AI Tools & Deployment',
+    description: 'I use regression and mutation testing, Git workflows and AI-assisted development tools, and deploy websites and services to live and staging environments.',
+    tools: ['pytest', 'Git / GitHub', 'Codex / Claude Code', 'Microsoft 365 Copilot Chat', 'Netlify / Vercel', 'Cloudflare Workers'],
   },
 ];
 
